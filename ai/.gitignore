@@ -1,8 +1,37 @@
+# Virtual environments
 venv/
+venv_prod/
 .venv/
+
+# Python cache
 __pycache__/
 *.pyc
-.env
 .cache/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Model files
+*.onnx
+*.onnx.data
 *.safetensors
 *.bin
+*.pt
+*.pth
+
+# Allow final production model
+!clip_vision_int8_v2.onnx
+
+# Test files
+test.jpg
+test_images/
+test_memory.py
+test_onnx.py
+compare_models.py
+debug_models.py
+compare_multiple.py
+
+# Logs
+*.log
