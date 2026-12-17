@@ -1,8 +1,13 @@
-
 const getImageEmbedding = async (imageUrl) => {
     try {
+        const aiServiceUrl = process.env.AI_SERVICE_URL;
+
+        if (!aiServiceUrl) {
+            throw new Error('AI_SERVICE_URL is not configured');
+        }
+
         const response = await fetch(
-            `${process.env.AI_SERVICE_URL}/embed`,
+            `${aiServiceUrl.replace(/\/+$/, '')}/embed`,
             {
                 method: 'POST',
                 headers: {
@@ -11,19 +16,23 @@ const getImageEmbedding = async (imageUrl) => {
                 body: JSON.stringify({
                     image_url: imageUrl
                 }),
-                signal: AbortSignal.timeout(30000)
+                signal: AbortSignal.timeout(120000)
             }
         );
 
         if (!response.ok) {
-            throw new Error('AI service failed');
+            throw new Error(
+                `AI service failed: ${response.status}`
+            );
         }
 
         const data = await response.json();
 
-        if (!Array.isArray(data.embedding) ||
-            data.embedding.length === 0 ||
-            !data.embedding.every(Number.isFinite)) {
+        if (
+            !Array.isArray(data.embedding) ||
+            data.embedding.length !== 512 ||
+            !data.embedding.every(Number.isFinite)
+        ) {
             throw new Error('Invalid image embedding');
         }
 
