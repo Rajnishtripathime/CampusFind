@@ -1,5 +1,5 @@
 
-const Item = require('../models/Item');
+const Item = require('../models/item');
 const cloudinary = require('../config/cloudinary');
 const getImageEmbedding = require('../utils/getImageEmbedding');
 

@@ -1,6 +1,6 @@
 
-const Claim = require('../models/Claim');
-const Item = require('../models/Item');
+const Claim = require('../models/claim');
+const Item = require('../models/item');
 
 // CREATE CLAIM
 const createClaim = async (req, res) => {

@@ -1,5 +1,5 @@
 
-const Item = require('../models/Item');
+const Item = require('../models/item');
 
 // COSINE SIMILARITY
 const cosineSimilarity = (a, b) => {
